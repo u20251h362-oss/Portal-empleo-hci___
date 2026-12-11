@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RutaViva | Condiciones Físicas (Segmento 3)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="segmento-accesible">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">RV</span>
+        <div>
+          <p class="brand-name">RutaViva</p>
+          <p class="brand-tagline">Rutas accesibles, sin barreras y guiadas por voz</p>
+        </div>
+      </div>
+
+      <nav class="segment-nav" aria-label="Selector de segmento de usuario">
+        <a href="index.html" class="nav-pill">
+          1. Rutina diaria
+        </a>
+        <a href="ciudadanos_mayores.html" class="nav-pill">
+          2. Ciudadanos mayores
+        </a>
+        <a href="ciudadanos_con_condicones_fisicas.html" class="nav-pill active" aria-current="page">
+          3. Condiciones físicas
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero-card centered-block">
+      <span class="badge badge-sky">Segmento 3 · Accesibilidad y prevención de barreras</span>
+      <h1>Desplázate con alertas de obstrucciones y guía de voz paso a paso</h1>
+      <p class="lead">
+        Detecta desniveles pronunciados o escaleras mecánicas inoperativas, anticipa riesgos climáticos con IA y escucha tu ruta desde el lector inferior derecho.
+      </p>
+
+      <div id="system-status-s3" class="status-bar" role="status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span>Estado de ruta accesible: Perfil Silla de ruedas · 3 obstrucciones monitoreadas.</span>
+      </div>
+
+      <!-- Desvío preventivo activo cancelable con X -->
+      <div id="s3-active-detour-banner" class="confirmed-banner dismissible-box hidden" role="status">
+        <button type="button" id="s3-cancel-detour" class="dismiss-x" aria-label="Cancelar desvío preventivo" title="Cancelar desvío preventivo">&times;</button>
+        <p id="s3-active-detour-text"></p>
+      </div>
+    </section>
+
+    <!-- Perfil de movilidad centrado -->
+    <section class="panel centered-block" aria-labelledby="titulo-perfil-s3">
+      <h2 id="titulo-perfil-s3">Configura tus requerimientos de accesibilidad</h2>
+      <div class="filter-pills" role="group" aria-label="Perfil de condición física">
+        <button type="button" class="pill-btn active" data-mobility-profile="silla">Silla de ruedas (rampas obligatorias)</button>
+        <button type="button" class="pill-btn" data-mobility-profile="apoyo">Bastón / andador (evitar desniveles)</button>
+        <button type="button" class="pill-btn" data-mobility-profile="fatiga">Movilidad reducida / evitar escaleras</button>
+      </div>
+    </section>
+
+    <!-- Notificación de obstrucciones en el trayecto -->
+    <section class="panel centered-block" aria-labelledby="titulo-obstrucciones">
+      <h2 id="titulo-obstrucciones">Notificaciones de obstrucciones en tu trayecto</h2>
+      <p class="muted">Revisa las barreras físicas reportadas actualmente, descártalas con la × o agrega un nuevo reporte.</p>
+
+      <div id="s3-obstructions-list" class="cards-grid">
+        <!-- Renderizado por scripts.js -->
+      </div>
+
+      <details class="report-disclosure">
+        <summary>Reportar una nueva obstrucción en la vía</summary>
+        <form id="s3-report-form" class="centered-form compact-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="s3-obs-type">Tipo de obstrucción</label>
+              <select id="s3-obs-type">
+                <option value="Desnivel pronunciado">Desnivel pronunciado</option>
+                <option value="Escalera mecánica inoperativa">Escalera mecánica inoperativa</option>
+                <option value="Rampa bloqueada">Rampa bloqueada</option>
+                <option value="Ascensor en mantenimiento">Ascensor en mantenimiento</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="s3-obs-place">Ubicación exacta</label>
+              <input type="text" id="s3-obs-place" placeholder="Ej. Estación Central, salida norte" required />
+            </div>
+          </div>
+          <div class="centered-actions">
+            <button type="submit" class="btn btn-accent">Publicar alerta de obstrucción</button>
+          </div>
+        </form>
+      </details>
+    </section>
+
+    <!-- Prevención con IA ante posibles obstrucciones -->
+    <section class="panel ai-panel centered-block" aria-labelledby="titulo-prevencion-ia">
+      <div class="ai-header">
+        <span class="badge badge-orange">Simulación interactiva de IA</span>
+        <span class="ai-disclaimer">Motor predictivo simulado local (no conectado a un servicio externo)</span>
+      </div>
+      <h2 id="titulo-prevencion-ia">Prevención con IA ante posibles obstrucciones</h2>
+      <p class="muted">
+        Evalúa escenarios de cambio climático u obras para anticipar bloqueos antes de salir.
+      </p>
+
+      <div class="form-group centered-select-wrap">
+        <label for="s3-scenario-select">Escenario a analizar con IA:</label>
+        <div class="inline-control">
+          <select id="s3-scenario-select">
+            <option value="lluvia">Cambio climático: lluvia intensa y rampas resbaladizas</option>
+            <option value="calor">Ola de calor: tramos sin sombra y paradas descubiertas</option>
+            <option value="obras">Obras municipales previstas en veredas del corredor</option>
+            <option value="falla-elevador">Alta probabilidad de saturación en ascensores de estación</option>
+          </select>
+          <button type="button" id="ai-s3-analyze" class="btn btn-accent">Anticipar riesgos</button>
+        </div>
+      </div>
+
+      <div id="ai-s3-output" class="ai-card-body dismissible-box">
+        <button type="button" id="ai-s3-x-cancel" class="dismiss-x" aria-label="Descartar alerta preventiva" title="Descartar alerta preventiva">&times;</button>
+        <p><strong>Análisis preventivo listo:</strong> En caso de lluvia intensa, la rampa de Av. Petit Thouars presenta acumulación de agua y baja tracción.</p>
+        <p class="muted"><strong>Desvío accesible sugerido:</strong> Tomar Bus Vecinal con plataforma hidráulica por Calle Las Begonias (+4 min, 0 desniveles).</p>
+      </div>
+
+      <div id="ai-s3-edit-box" class="disclosure-box dismissible-box hidden">
+        <button type="button" id="ai-s3-edit-close" class="dismiss-x" aria-label="Cancelar corrección" title="Cancelar corrección">&times;</button>
+        <label for="s3-ai-adjust">Ajusta tu margen de tolerancia para recalcular:</label>
+        <div class="inline-control">
+          <select id="s3-ai-adjust">
+            <option value="cero-pendiente">Exigir 0% pendientes pronunciadas</option>
+            <option value="techo">Priorizar paraderos totalmente techados</option>
+            <option value="min-transbordo">Evitar cualquier transbordo</option>
+          </select>
+          <button type="button" id="ai-s3-recalc" class="btn btn-sky">Recalcular desvío</button>
+        </div>
+      </div>
+
+      <div class="centered-actions">
+        <button type="button" id="ai-s3-accept" class="btn btn-accent">Aceptar ruta preventiva</button>
+        <button type="button" id="ai-s3-edit-toggle" class="btn btn-sky-outline">Corregir preferencia</button>
+        <button type="button" id="ai-s3-discard" class="btn btn-outline">Descartar alerta</button>
+      </div>
+    </section>
+
+    <!-- Vista previa de pasos del trayecto accesible -->
+    <section class="panel centered-block" aria-labelledby="titulo-pasos-s3">
+      <h2 id="titulo-pasos-s3">Indicaciones activas del trayecto</h2>
+      <p class="muted">
+        Toca cualquier paso para escucharlo o abre el <strong>Lector de indicaciones</strong> en el icono de altavoz (esquina inferior derecha).
+      </p>
+      <ol id="s3-steps-preview" class="steps-list"></ol>
+    </section>
+  </main>
+
+  <!-- Botón flotante de Lector de Indicaciones (esquina inferior derecha) -->
+  <button
+    type="button"
+    id="reader-fab"
+    class="fab-button"
+    aria-label="Abrir lector de indicaciones del trayecto"
+    aria-expanded="false"
+    aria-controls="route-reader-panel"
+    title="Lector de indicaciones de voz"
+  >
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M11 5L6 9H3V15H6L11 19V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M15.5 8.5C16.8 9.8 16.8 14.2 15.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M18.5 6C21 8.8 21 15.2 18.5 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <!-- Panel flotante del Lector de Indicaciones -->
+  <aside id="route-reader-panel" class="floating-panel hidden" aria-label="Lector de indicaciones paso a paso">
+    <div class="floating-header">
+      <div>
+        <h3>Lector de trayecto</h3>
+        <p class="small-muted" id="reader-status-text">Listo · Paso 1 de 4</p>
+      </div>
+      <button type="button" id="reader-close" class="icon-close" aria-label="Cerrar lector">&times;</button>
+    </div>
+
+    <div class="reader-body">
+      <!-- Barra de progreso del trayecto -->
+      <div class="reader-progress-wrap" aria-hidden="true">
+        <div id="reader-progress-fill" class="reader-progress-fill" style="width: 25%"></div>
+      </div>
+
+      <!-- Indicador visual de dirección + onda de lectura -->
+      <div class="reader-visual-header">
+        <span id="reader-direction-badge" class="badge badge-sky">Avanzar recto · 80 m</span>
+        <div id="reader-wave" class="reader-wave" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div id="reader-current-step" class="reader-step-box" aria-live="assertive"></div>
+
+      <div class="reader-controls">
+        <button type="button" id="reader-play" class="btn btn-accent btn-sm">Leer paso</button>
+        <button type="button" id="reader-autoplay" class="btn btn-sky btn-sm">Guiado automático</button>
+        <button type="button" id="reader-prev" class="btn btn-outline btn-sm">Anterior</button>
+        <button type="button" id="reader-next" class="btn btn-outline btn-sm">Siguiente</button>
+      </div>
+
+      <button type="button" id="reader-stop" class="btn btn-outline btn-sm full-width">
+        Detener / Cancelar lectura
+      </button>
+
+      <div class="reader-speed">
+        <label for="reader-rate">Velocidad de voz:</label>
+        <select id="reader-rate">
+          <option value="0.85">Pausada</option>
+          <option value="1" selected>Normal</option>
+          <option value="1.15">Ágil</option>
+        </select>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Modal de confirmación reutilizable -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-box">
+      <h3 id="confirm-title">Confirmar acción</h3>
+      <p id="confirm-message"></p>
+      <div class="centered-actions">
+        <button type="button" id="confirm-yes" class="btn btn-accent">Sí, confirmar</button>
+        <button type="button" id="confirm-no" class="btn btn-outline">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>RutaViva · Modo Accesibilidad Física · Prevención de barreras y guía por voz</p>
+    </div>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

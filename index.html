@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RutaViva | Rutina Diaria (Segmento 1)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="segmento-rutina">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">RV</span>
+        <div>
+          <p class="brand-name">RutaViva</p>
+          <p class="brand-tagline">Alternativas de transporte urbano inteligente</p>
+        </div>
+      </div>
+
+      <nav class="segment-nav" aria-label="Selector de segmento de usuario">
+        <a href="index.html" class="nav-pill active" aria-current="page">
+          1. Rutina diaria
+        </a>
+        <a href="ciudadanos_mayores.html" class="nav-pill">
+          2. Ciudadanos mayores
+        </a>
+        <a href="ciudadanos_con_condicones_fisicas.html" class="nav-pill">
+          3. Condiciones físicas
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero-card centered-block">
+      <span class="badge badge-sky">Segmento 1 · Desplazamientos diarios</span>
+      <h1>Planifica tu rutina diaria con la mejor combinación de transporte</h1>
+      <p class="lead">
+        Compara corredores, ciclovías y transporte vecinal según costo, tiempo y esfuerzo físico.
+      </p>
+
+      <div id="system-status-s1" class="status-bar" role="status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span>Estado del sistema: Listo para calcular rutas de tu jornada.</span>
+      </div>
+
+      <!-- Acción activa cancelable con X -->
+      <div id="s1-active-banner" class="confirmed-banner dismissible-box hidden" role="status">
+        <button type="button" id="s1-cancel-active" class="dismiss-x" aria-label="Cancelar ruta activa" title="Cancelar ruta activa">&times;</button>
+        <p id="s1-active-text"></p>
+      </div>
+    </section>
+
+    <!-- Opciones centradas de planificación -->
+    <section class="panel centered-block" aria-labelledby="titulo-planificador">
+      <h2 id="titulo-planificador">Configura tu trayecto habitual</h2>
+      <form id="routine-form" class="centered-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="s1-origen">Punto de partida</label>
+            <input type="text" id="s1-origen" value="Av. Arequipa cdra. 18 (Lince)" required />
+          </div>
+          <div class="form-group">
+            <label for="s1-destino">Destino habitual (trabajo / estudio)</label>
+            <input type="text" id="s1-destino" value="Centro Empresarial San Isidro" required />
+          </div>
+          <div class="form-group">
+            <label for="s1-horario">Franja horaria</label>
+            <select id="s1-horario">
+              <option value="punta-manana">Hora punta mañana (7:00 - 9:00)</option>
+              <option value="valle">Horario valle (10:00 - 16:00)</option>
+              <option value="punta-tarde">Hora punta tarde (17:30 - 20:00)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="s1-prioridad">¿Qué priorizas hoy?</label>
+            <select id="s1-prioridad">
+              <option value="equilibrio">Equilibrio costo / tiempo</option>
+              <option value="ahorro">Menor costo económico</option>
+              <option value="bajo-esfuerzo">Menor esfuerzo físico</option>
+              <option value="activo">Desplazamiento activo (bicicleta)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="centered-actions">
+          <button type="submit" class="btn btn-accent">
+            Obtener recomendación con IA y comparar rutas
+          </button>
+          <button type="button" id="s1-reset-btn" class="btn btn-outline">
+            Restablecer opciones
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Módulo de IA simulada: Recomendación de transporte -->
+    <section id="ai-s1-section" class="panel ai-panel centered-block" aria-labelledby="titulo-ia-s1">
+      <div class="ai-header">
+        <span class="badge badge-orange">Simulación interactiva de IA</span>
+        <span class="ai-disclaimer">Asistente simulado local (no conectado a un servicio externo)</span>
+      </div>
+      <h2 id="titulo-ia-s1">Recomendación de transporte sugerida</h2>
+      <div id="ai-s1-output" class="ai-card-body dismissible-box">
+        <button type="button" id="ai-s1-x-cancel" class="dismiss-x" aria-label="Descartar recomendación" title="Descartar recomendación">&times;</button>
+        <p><strong>Sugerencia principal:</strong> Corredor Azul + caminata corta (5 min).</p>
+        <p class="muted">
+          Motivo: En hora punta mañana evita el tráfico del transporte tradicional, mantiene un esfuerzo físico bajo y cuesta S/ 2.20.
+        </p>
+      </div>
+
+      <!-- Revisión / corrección de parámetros -->
+      <div id="ai-s1-edit-box" class="disclosure-box dismissible-box hidden">
+        <button type="button" id="ai-s1-edit-close" class="dismiss-x" aria-label="Cancelar corrección" title="Cancelar corrección">&times;</button>
+        <label for="s1-ai-note">Corrige o añade una preferencia para recalcular:</label>
+        <div class="inline-control">
+          <select id="s1-ai-note">
+            <option value="lluvia">Hay llovizna: prefiero ir cubierto</option>
+            <option value="bulto">Llevo mochila pesada o compras</option>
+            <option value="rapido">Llegar lo antes posible aunque cueste un poco más</option>
+            <option value="cero-costo">Quiero gastar S/ 0.00 hoy</option>
+          </select>
+          <button type="button" id="ai-s1-recalc" class="btn btn-sky">Aplicar corrección</button>
+        </div>
+      </div>
+
+      <div class="centered-actions">
+        <button type="button" id="ai-s1-accept" class="btn btn-accent">Aceptar recomendación</button>
+        <button type="button" id="ai-s1-edit-toggle" class="btn btn-sky-outline">Corregir criterio</button>
+        <button type="button" id="ai-s1-discard" class="btn btn-outline">Descartar</button>
+      </div>
+    </section>
+
+    <!-- Rutas alternativas con costo y esfuerzo físico -->
+    <section class="panel centered-block" aria-labelledby="titulo-rutas-s1">
+      <h2 id="titulo-rutas-s1">Rutas alternativas disponibles</h2>
+      <p class="muted">Filtra las opciones según tu energía o presupuesto del día.</p>
+
+      <div class="filter-pills" role="group" aria-label="Filtrar rutas alternativas">
+        <button type="button" class="pill-btn active" data-filter-s1="todos">Todas</button>
+        <button type="button" class="pill-btn" data-filter-s1="corredor">Corredor</button>
+        <button type="button" class="pill-btn" data-filter-s1="ciclovia">Ciclovía</button>
+        <button type="button" class="pill-btn" data-filter-s1="vecinal">Transporte vecinal</button>
+      </div>
+
+      <div id="s1-routes-grid" class="cards-grid">
+        <!-- Renderizado dinámico por scripts.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Botón flotante de Chat Público (esquina inferior derecha) -->
+  <button
+    type="button"
+    id="chat-fab"
+    class="fab-button"
+    aria-label="Abrir chat público de usuarios"
+    aria-expanded="false"
+    aria-controls="public-chat-panel"
+    title="Chat público de la comunidad"
+  >
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 5.5C4 4.67 4.67 4 5.5 4H18.5C19.33 4 20 4.67 20 5.5V15.5C20 16.33 19.33 17 18.5 17H9L4 20.5V5.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M8 9.5H16M8 13H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span class="fab-badge" id="chat-unread-count">3</span>
+  </button>
+
+  <!-- Ventana de Chat Público -->
+  <aside id="public-chat-panel" class="floating-panel hidden" aria-label="Chat público de viajeros">
+    <div class="floating-header">
+      <div>
+        <h3>Chat público RutaViva</h3>
+        <p class="small-muted">Comunidad en vivo · Reportes de viajeros</p>
+      </div>
+      <button type="button" id="chat-close" class="icon-close" aria-label="Cerrar chat">&times;</button>
+    </div>
+
+    <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+    <form id="chat-form" class="chat-form">
+      <label for="chat-alias" class="sr-only">Tu nombre o alias</label>
+      <input type="text" id="chat-alias" placeholder="Tu alias (ej. Sofía M.)" maxlength="24" value="Viajero_Diario" required />
+      <div class="chat-input-row">
+        <label for="chat-input" class="sr-only">Escribe un mensaje para la comunidad</label>
+        <input type="text" id="chat-input" placeholder="Comparte estado del corredor o ciclovía..." maxlength="180" required />
+        <button type="submit" class="btn btn-accent btn-sm">Enviar</button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- Modal de confirmación reutilizable -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-box">
+      <h3 id="confirm-title">Confirmar acción</h3>
+      <p id="confirm-message"></p>
+      <div class="centered-actions">
+        <button type="button" id="confirm-yes" class="btn btn-accent">Sí, confirmar</button>
+        <button type="button" id="confirm-no" class="btn btn-outline">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificaciones de estado -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>RutaViva · Plataforma inclusiva de movilidad urbana · Prototipo interactivo</p>
+    </div>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RutaViva | Ciudadanos Mayores (Segmento 2)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="segmento-mayores">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">RV</span>
+        <div>
+          <p class="brand-name">RutaViva</p>
+          <p class="brand-tagline">Movilidad clara, segura y sin prisas</p>
+        </div>
+      </div>
+
+      <nav class="segment-nav" aria-label="Selector de segmento de usuario">
+        <a href="index.html" class="nav-pill">
+          1. Rutina diaria
+        </a>
+        <a href="ciudadanos_mayores.html" class="nav-pill active" aria-current="page">
+          2. Ciudadanos mayores
+        </a>
+        <a href="ciudadanos_con_condicones_fisicas.html" class="nav-pill">
+          3. Condiciones físicas
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero-card centered-block">
+      <span class="badge badge-sky">Segmento 2 · Lectura amplia y control paso a paso</span>
+      <h1>Viaje con tranquilidad y confirmación en cada paso</h1>
+      <p class="lead">
+        Aquí las opciones son más grandes, usted decide cuándo compartir su ubicación y le explicamos cualquier término difícil con palabras sencillas.
+      </p>
+
+      <div id="system-status-s2" class="status-bar" role="status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span>Estado actual: Ubicación NO compartida · Sin viaje activo.</span>
+      </div>
+    </section>
+
+    <!-- Control de privacidad: cuándo compartir ubicación -->
+    <section class="panel centered-block" aria-labelledby="titulo-ubicacion-s2">
+      <h2 id="titulo-ubicacion-s2">1. Elija cuándo compartir su ubicación</h2>
+      <p class="muted">
+        Usted tiene el control total. Puede cambiar o cancelar esta opción en cualquier momento.
+      </p>
+
+      <div class="senior-options-grid" role="radiogroup" aria-label="Opciones para compartir ubicación">
+        <button type="button" class="senior-option-card active" data-location-mode="nunca">
+          <strong>No compartir ubicación</strong>
+          <span>Escribiré mi dirección manualmente. Máxima privacidad.</span>
+        </button>
+
+        <button type="button" class="senior-option-card" data-location-mode="busqueda">
+          <strong>Solo al buscar una ruta</strong>
+          <span>Se usa una sola vez para ubicar el paradero más cercano y luego se apaga.</span>
+        </button>
+
+        <button type="button" class="senior-option-card" data-location-mode="viaje">
+          <strong>Solo durante mi viaje activo</strong>
+          <span>Le avisa cuándo bajar y se detiene automáticamente al llegar.</span>
+        </button>
+      </div>
+
+      <div id="s2-location-active-banner" class="confirmed-banner dismissible-box hidden" role="status">
+        <button type="button" id="s2-location-x-cancel" class="dismiss-x" aria-label="Apagar ubicación compartida" title="Apagar ubicación compartida">&times;</button>
+        <p id="s2-location-active-text"></p>
+      </div>
+
+      <div class="centered-actions">
+        <button type="button" id="s2-stop-location" class="btn btn-outline">
+          Apagar ubicación ahora mismo
+        </button>
+      </div>
+    </section>
+
+    <!-- Explicador de términos técnicos con IA simulada -->
+    <section class="panel ai-panel centered-block" aria-labelledby="titulo-glosario-ia">
+      <div class="ai-header">
+        <span class="badge badge-orange">Simulación interactiva de IA</span>
+        <span class="ai-disclaimer">Explicador local simulado (no conectado a un servicio externo)</span>
+      </div>
+      <h2 id="titulo-glosario-ia">2. ¿Hay alguna palabra que no entiende? Se la explicamos fácil</h2>
+      <p class="muted">Toque un término frecuente o escriba la palabra que desea entender:</p>
+
+      <div class="term-buttons-centered" role="group" aria-label="Términos técnicos frecuentes">
+        <button type="button" class="btn btn-sky-outline term-btn" data-term="corredor">Corredor complementario</button>
+        <button type="button" class="btn btn-sky-outline term-btn" data-term="transbordo">Transbordo integrado</button>
+        <button type="button" class="btn btn-sky-outline term-btn" data-term="geolocalizacion">Geolocalización</button>
+        <button type="button" class="btn btn-sky-outline term-btn" data-term="tarifa">Tarifa diferenciada</button>
+        <button type="button" class="btn btn-sky-outline term-btn" data-term="hora-punta">Hora punta</button>
+      </div>
+
+      <form id="s2-term-form" class="centered-form compact-form">
+        <label for="s2-term-input">O escriba aquí cualquier palabra de transporte:</label>
+        <div class="inline-control">
+          <input type="text" id="s2-term-input" placeholder="Ej. paradero troncal, ciclovía, GPS..." required />
+          <button type="submit" class="btn btn-accent">Explicar con IA</button>
+        </div>
+      </form>
+
+      <div id="ai-s2-output" class="ai-card-body dismissible-box">
+        <button type="button" id="ai-s2-x-cancel" class="dismiss-x hidden" aria-label="Cerrar explicación" title="Cerrar explicación">&times;</button>
+        <p id="ai-s2-output-text"><strong>Seleccione o escriba un término</strong> para ver una explicación clara y sin tecnicismos.</p>
+      </div>
+
+      <div id="ai-s2-controls" class="centered-actions hidden">
+        <button type="button" id="ai-s2-simpler" class="btn btn-sky">Hacerlo aún más sencillo</button>
+        <button type="button" id="ai-s2-accept" class="btn btn-accent">Entendido, guardar ayuda</button>
+        <button type="button" id="ai-s2-discard" class="btn btn-outline">Descartar</button>
+      </div>
+    </section>
+
+    <!-- Selección de transporte con mensajes de confirmación obligatorios -->
+    <section class="panel centered-block" aria-labelledby="titulo-viajes-s2">
+      <h2 id="titulo-viajes-s2">3. Opciones cómodas de transporte</h2>
+      <p class="muted">
+        Antes de iniciar o reservar cualquier opción, siempre le pediremos una confirmación clara.
+      </p>
+
+      <div class="cards-grid two-col-senior">
+        <article class="route-card">
+          <span class="badge badge-sky">Transporte vecinal</span>
+          <h3>Bus Vecinal Ruta Segura</h3>
+          <p>Vehículo de piso bajo con asiento preferencial reservado y paradas cercanas.</p>
+          <ul class="metric-list">
+            <li><strong>Costo:</strong> S/ 1.50 (tarifa adulto mayor)</li>
+            <li><strong>Caminata:</strong> Solo 2 cuadras planas</li>
+            <li><strong>Tiempo estimado:</strong> 22 minutos</li>
+          </ul>
+          <details class="route-details">
+            <summary>Ver paradas del recorrido</summary>
+            <p>Parque Central → Posta Médica → Mercado Municipal → Plaza Mayor.</p>
+          </details>
+          <button type="button" class="btn btn-accent full-width s2-confirm-trip" data-trip="Bus Vecinal Ruta Segura (S/ 1.50)">
+            Elegir este transporte
+          </button>
+        </article>
+
+        <article class="route-card">
+          <span class="badge badge-sky">Corredor</span>
+          <h3>Corredor Azul – Servicio Directo</h3>
+          <p>Menos paradas intermedias, chofer con aviso de paradero y pago con tarjeta.</p>
+          <ul class="metric-list">
+            <li><strong>Costo:</strong> S/ 2.20</li>
+            <li><strong>Caminata:</strong> 3 cuadras con semáforo peatonal</li>
+            <li><strong>Tiempo estimado:</strong> 18 minutos</li>
+          </ul>
+          <details class="route-details">
+            <summary>Ver paradas del recorrido</summary>
+            <p>Paradero Risso → Paradero Javier Prado → Paradero Pardo.</p>
+          </details>
+          <button type="button" class="btn btn-accent full-width s2-confirm-trip" data-trip="Corredor Azul – Servicio Directo (S/ 2.20)">
+            Elegir este transporte
+          </button>
+        </article>
+      </div>
+
+      <div id="s2-active-trip-banner" class="confirmed-banner dismissible-box hidden" role="status">
+        <button type="button" id="s2-trip-x-cancel" class="dismiss-x" aria-label="Cancelar viaje elegido" title="Cancelar viaje elegido">&times;</button>
+        <p id="s2-active-trip-text"></p>
+        <button type="button" id="s2-cancel-trip" class="btn btn-outline">Cancelar viaje elegido</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de confirmación amplio -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-box">
+      <h3 id="confirm-title">Confirmación importante</h3>
+      <p id="confirm-message"></p>
+      <div class="centered-actions">
+        <button type="button" id="confirm-yes" class="btn btn-accent">Sí, confirmar acción</button>
+        <button type="button" id="confirm-no" class="btn btn-outline">No, volver atrás</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>RutaViva · Modo Ciudadanos Mayores · Controles amplios y confirmación activa</p>
+    </div>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
